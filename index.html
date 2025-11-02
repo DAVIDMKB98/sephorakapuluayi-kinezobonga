@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kin Ezo Bonga - Révolution Citoyenne à Kinshasa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #39e650;
+            --accent: #f4a261;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #2a9d8f;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #1e3d72;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #c1121f;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://i.im.ge/2025/11/02/nzcvWJ.SEP.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .about-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Project Section */
+        .project {
+            background-color: #f8f9fa;
+        }
+
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .project-features {
+            margin-top: 2rem;
+        }
+
+        .project-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-feature i {
+            color: var(--success);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: white;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 450px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Testimonial Section */
+        .testimonial {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .testimonial h2 {
+            color: white;
+        }
+
+        .testimonial h2::after {
+            background-color: var(--accent);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .quote::before, .quote::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--accent);
+            position: absolute;
+        }
+
+        .quote::before {
+            top: -20px;
+            left: -40px;
+        }
+
+        .quote::after {
+            bottom: -40px;
+            right: -40px;
+        }
+
+        .author {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* Support Section */
+        .support {
+            background-color: #f8f9fa;
+        }
+
+        .support-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .support-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .support-option {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .support-option:hover {
+            transform: translateY(-10px);
+        }
+
+        .support-option i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .about-content, .project-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img, .project-img {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 15px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .quote {
+                font-size: 1.2rem;
+            }
+            
+            .support-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Kin<span>Ezo</span>Bonga</a>
+            <div class="mobile-menu" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav id="nav">
+                <ul>
+                    <li><a href="#hero">Accueil</a></li>
+                    <li><a href="#about">À Propos</a></li>
+                    <li><a href="#project">Le Projet</a></li>
+                    <li><a href="#gallery">Galerie</a></li>
+                    <li><a href="#support">Soutenir</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <h1>Une Jeune Congolaise Révolutionne la Participation Citoyenne à Kinshasa</h1>
+            <p>Découvrez le projet "Kin Ezo Bonga" de Kapuluayi Tshilomba Sephora, une innovation numérique au service de la gouvernance participative.</p>
+            <div class="hero-btns">
+                <a href="#project" class="btn">Découvrir le Projet</a>
+                <a href="#support" class="btn btn-secondary">Soutenir l'Initiative</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Présentation de l'Auteure du Projet</h2>
+                    <p>Kapuluayi Tshilomba Sephora, diplômée en Administration Réseau et Gestion de Bases de Données à l'ESMICOM (École Supérieure des Métiers d'Informatique et de Commerce), fait partie de cette génération de jeunes Congolais passionnés par l'innovation numérique.</p>
+                    <p>Après cinq années d'études, elle a défendu un mémoire remarquable intitulé : « Analyse et conception d'une application mobile relative à la participation citoyenne dans le suivi du programme Kin Ezo Bonga ».</p>
+                    <p>Ce projet, à la croisée de la technologie et de la gouvernance participative, illustre comment le numérique peut devenir un levier puissant de changement social.</p>
+                </div>
+                <div class="about-img">
+                  <img src="photo/sepho1.jpg" alt="Application mobile de participation citoyenne">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Section -->
+    <section class="project" id="project">
+        <div class="container">
+            <div class="project-content">
+                <div class="project-img">
+                    <img src="photo/LOG.jpg" alt="Application mobile de participation citoyenne">
+                </div>
+                <div class="project-text">
+                    <h2>Une Application Mobile au Service des Citoyens</h2>
+                    <p>Le programme "Kin Ezo Bonga", lancé par les autorités provinciales de Kinshasa, vise à améliorer la salubrité, l'infrastructure et la gestion urbaine de la capitale congolaise.</p>
+                    <p>Le cœur de son projet repose sur une application mobile intelligente permettant à chaque habitant de Kinshasa de :</p>
+                    <div class="project-features">
+                        <div class="project-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Signaler instantanément un problème</h4>
+                                <p>Route endommagée, déchets, panne d'éclairage, etc.</p>
+                            </div>
+                        </div>
+                        <div class="project-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Suivre en temps réel les actions</h4>
+                                <p>Suivre les actions entreprises par les services municipaux</p>
+                            </div>
+                        </div>
+                        <div class="project-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Interagir directement avec les autorités</h4>
+                                <p>Communication directe avec les autorités locales</p>
+                            </div>
+                        </div>
+                        <div class="project-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Visualiser les données sur une carte interactive</h4>
+                                <p>Cartographie des problèmes et des solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Cette approche novatrice favorise la transparence, la responsabilité publique et la participation citoyenne — trois piliers essentiels du développement durable urbain.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2>Galerie du Projet</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="photo/LOG.jpg" alt="Kinshasa - Ville en développement">
+                    <div class="gallery-overlay">
+                        <h3>Écran de connexion Kin Ezo </h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo/1.jpg" alt="Application mobile en développement">
+                    <div class="gallery-overlay">
+                        <h3>Notifications signalements Kin Ezo Bonga</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo/3.jpg" alt="Équipe de développement">
+                    <div class="gallery-overlay">
+                        <h3>Signalements d’ordures Kin Ezo Bonga</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo/5.jpg" alt="Présentation du projet">
+                    <div class="gallery-overlay">
+                        <h3>Signalement d’ordures à Kinshasa</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo/MAP.jpg" alt="Réunion de travail">
+                    <div class="gallery-overlay">
+                        <h3>Réunion de travail</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="photo/MEMOIRE.jpg" alt="Cérémonie de remise de diplômes">
+                    <div class="gallery-overlay">
+                        <h3>Cérémonie de remise de diplômes</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial">
+        <div class="container">
+            <h2>Témoignage de Sephora</h2>
+            <div class="quote">
+                "Je veux que chaque citoyen puisse signaler un problème dans sa commune et voir comment il est résolu. La technologie doit servir à rapprocher le peuple et ses dirigeants."
+            </div>
+            <div class="author">— Kapuluayi Tshilomba Sephora</div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support" id="support">
+        <div class="container">
+            <div class="support-content">
+                <h2>Un Appel à Soutien pour Concrétiser le Projet</h2>
+                <p>Sephora ne veut pas s'arrêter au prototype. Son ambition est de développer une version complète de l'application "Kin Ezo Bonga", accessible à tous les Kinois via Android. Mais pour y parvenir, elle a besoin de soutien technique, financier et institutionnel.</p>
+                <div class="support-options">
+                    <div class="support-option">
+                        <i class="fas fa-code"></i>
+                        <h3>Développeurs</h3>
+                        <p>Rejoignez le projet pour apporter votre expertise technique.</p>
+                        <a href="#" class="btn">Participer</a>
+                    </div>
+                    <div class="support-option">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <h3>Investisseurs</h3>
+                        <p>Contribuez financièrement à la réalisation de la version finale.</p>
+                        <a href="#" class="btn">Investir</a>
+                    </div>
+                    <div class="support-option">
+                        <i class="fas fa-share-alt"></i>
+                        <h3>Citoyens Engagés</h3>
+                        <p>Partagez cette initiative et sensibilisez autour de vous.</p>
+                        <a href="#" class="btn">Partager</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Kin<span>Ezo</span>Bonga</div>
+                    <p>Le projet Kin Ezo Bonga n'est pas seulement une application : c'est une vision d'avenir pour Kinshasa.</p>
+                    <p>En soutenant Sephora, nous soutenons une jeunesse qui innove, qui agit et qui croit en un Congo meilleur grâce à la technologie.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="#hero">Accueil</a></li>
+                        <li><a href="#about">À Propos</a></li>
+                        <li><a href="#project">Le Projet</a></li>
+                        <li><a href="#gallery">Galerie</a></li>
+                        <li><a href="#support">Soutenir</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> sephora@esmicom.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> ESMICOM – Kinshasa, RDC</p>
+                    <p><i class="fas fa-phone"></i> +243 819 320 094</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Kin Ezo Bonga. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const nav = document.getElementById('nav');
+        
+        mobileMenu.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.about-text, .about-img, .project-text, .project-img, .gallery-item, .support-option');
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
